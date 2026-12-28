@@ -1,0 +1,6 @@
+*
+!server.mjs
+!render.mjs
+!public/
+!public/**
+!productions.mjs

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoReelFlow Studio</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<aside>
+<strong><i class="logo"></i>AutoReelFlow</strong>
+<small>WORKSPACE</small>
+<nav><button data-page="Dashboard"><i data-icon="grid"></i>Dashboard</button>
+<button data-page="Projects"><i data-icon="folder"></i>Projects</button>
+<button data-page="Archive"><i data-icon="archive"></i>Archive</button></nav>
+<div class="bottom"><button id="help"><i data-icon="help"></i>Workspace guide</button>
+<div class="user"><b>LS</b><div>Local Studio<sub>Personal workspace</sub></div></div></div>
+</aside>
+<header><h2>Dashboard</h2><label class="search"><i data-icon="search"></i><input type="search" placeholder="Search projects…" aria-label="Search projects"><kbd>/</kbd></label><span id="status">Connecting</span></header>
+<main>
+<section id="overview">
+<div class="hero"><div class="eyebrow">CREATOR STUDIO</div><h1>What will you create today?</h1><p>Start with an idea or bring your own script.</p>
+<div class="actions"><button class="primary" id="createFilm"><i data-icon="add"></i>Create video</button><button class="create">New project</button></div></div>
+<div id="job" hidden><span role="status"></span><button id="cancelFilm">Cancel</button><button id="viewFilm" hidden>Watch video</button></div>
+<div id="metrics"></div></section>
+<div class="heading"><h2 id="heading">Recent projects</h2><button id="all" data-page="Projects">View all <i data-icon="arrow"></i></button><button class="primary create" hidden><i data-icon="add"></i>New project</button></div>
+<div id="cards"></div><section id="finished" hidden><div class="heading"><h2>Finished videos</h2><button id="refresh" type="button">Refresh</button></div><div id="videos"></div></section><p id="error" role="alert"></p>
+</main>
+<dialog id="editor"><form><div class="heading"><h2>New project</h2><button type="button" class="close" aria-label="Close">×</button></div>
+<label>Project title<input name="title" required maxlength="100" pattern=".*\S.*" placeholder="Give your project a name"></label>
+<div class="pair"><label>Target platform<select name="platform"><option>YouTube Shorts</option><option>Facebook Reels</option><option>Instagram Reels</option><option>TikTok</option></select></label>
+<label>Cover artwork<select name="cover"><option value="0">Alpine sunrise</option><option value="1">City lights</option><option value="2">Golden coast</option></select></label>
+ </div>
+<details id="ai"><summary>Prepare a ChatGPT brief</summary>
+<label>Topic or brief<textarea id="topic" rows="2" maxlength="1200" placeholder="Describe your idea, audience and call to action"></textarea></label>
+<div class="pair"><label>Tone<select id="tone"><option>Conversational</option><option>Educational</option><option>Dramatic</option><option>Playful</option></select></label>
+<label>Target length<select id="seconds"><option value="15">15 seconds</option><option selected value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></label></div>
+<button type="button" id="generate">Copy brief for Codex</button>
+<sub id="notice" role="status"></sub>
+<textarea id="brief" aria-label="Production brief" hidden readonly rows="5"></textarea>
+</details>
+<label>Script<textarea name="script" maxlength="20000" rows="6" placeholder="Write or paste narration. Start a new line for a scene break."></textarea></label>
+<sub id="words"></sub>
+<details id="plan"><summary>Scene preview</summary><div id="feedback"></div><ol id="scenes"></ol></details>
+<section id="export">
+<label>Audio<select id="voice"><option value="spoken">English narration · eSpeak NG</option><option value="silent">Silent</option></select></label>
+<sub>Open Scene preview to add photos or muted clips. Empty scenes use animated colors. Media and previews last until you close the editor. Download before saving.</sub>
+<button type="button" id="renderVideo">Render vertical MP4</button>
+<div id="progress" role="status"></div>
+<div id="result" hidden><video controls playsinline id="movie"></video><a id="download" download="AutoReelFlow.mp4">Download MP4</a></div>
+</section>
+<p role="alert"></p>
+<footer><button id="archive" type="button"></button><button type="button" id="useScript">Create video</button><button class="primary">Save draft</button></footer></form></dialog>
+<dialog id="cinema" aria-labelledby="cinemaTitle"><div class="heading"><h2 id="cinemaTitle">Create video</h2><button class="close" aria-label="Close">×</button></div>
+<div class="modes"><button id="fromTopic" aria-pressed="true">From a topic</button><button id="fromText" aria-pressed="false">Exact script</button></div>
+<label><span id="filmLabel">What’s your Short about?</span><textarea id="filmText" rows="5" maxlength="1800" placeholder="What if Earth suddenly stopped spinning?"></textarea></label>
+<div class="pair"><label>Style<select id="filmTone"><option>Cinematic</option><option>Educational</option><option>Dramatic</option><option>Playful</option></select></label>
+<label>Duration<select id="filmLength"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></label></div>
+<div class="specs">YouTube Shorts · 9:16 · English narration<br>Animated Earth, city, weather, landscapes and text</div>
+<p id="usage"></p><p role="alert" id="filmError"></p>
+<button class="primary" id="startFilm">Generate video</button></dialog>
+<dialog id="guide"><div class="heading"><h2>Workspace guide</h2><button class="close" aria-label="Close">×</button></div>
+<p>Use New project to save a title, platform and optional script. Select a card to edit it. Saving changes to a sample converts it to your draft.</p>
+<p>Paste your brief in the AutoReelFlow Codex chat. Refresh Finished videos after production. Review the result before sharing. Scene times assume 150 words per minute. Opening tips are editing suggestions. Video exports support up to 24 scenes, 1,800 characters and three minutes. Download before closing the editor. Publishing is pending.</p>
+<p>Archive moves the last saved version out of Projects. Open it in Archive to restore it.</p>
+<p>To move between computers, stop the app and copy the project folder including data to a new location. Changes stay on each computer until you copy them again.</p></dialog>
+</body></html>
+
